@@ -1,0 +1,6 @@
+potential_field_joint:
+  ros__parameters:	
+    k_att: 3.0 
+    maximum_joint_velocity: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    default_joint_position: [0.3, 1.54, 0.3, 1.54, 0.0, 1.54, 0.3]
+    done_threshold: 0.10	  

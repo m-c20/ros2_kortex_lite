@@ -1,0 +1,24 @@
+# Add these to find_package
+find_package(control_msgs REQUIRED)
+find_package(yaml-cpp REQUIRED)
+find_package(ament_index_cpp REQUIRED)
+
+# Add the coordinator executable
+add_executable(coordinator_client src/coordinator_client.cpp)
+
+# Link it just like your server
+ament_target_dependencies(coordinator_client 
+    rclcpp 
+    rclcpp_action 
+    highlevel_interfaces 
+    control_msgs 
+    geometry_msgs 
+    ament_index_cpp
+)
+target_link_libraries(coordinator_client Eigen3::Eigen yaml-cpp)
+
+# Install it
+install(TARGETS 
+  potential_field_action_server
+  coordinator_client
+  DESTINATION lib/${PROJECT_NAME})

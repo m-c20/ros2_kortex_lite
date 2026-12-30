@@ -1,0 +1,23 @@
+<launch>
+  <node
+    pkg="kinematic_controller"
+    exec="kinematic_controller"
+    name="kinematic_controller"
+    output="screen">
+
+    <param name="urdf_file_name" value="$(find-pkg-share kortex_description)/robots/gen3.urdf" />
+    <param name="with_redundancy" value="true" />
+    <param name="use_sim_time" value="true" />
+    <param name="joint_topic_name" value="/joint_states" />
+    <param name="twist_topic_name" value="/gen3/feedback/twist" />
+    <param name="pose_topic_name" value="/gen3/feedback/pose" />
+    <param name="k_att" value="5.0" />
+    <param name="maximum_joint_velocity" value="[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]" />
+    <param name="default_joint_position" value="[0.0, 1.54, 0.0, 1.54, 0.0, 1.54, 0.0]" />
+    <param name="done_threshold" value="0.05" />
+    
+  </node>
+  <include file="$(find-pkg-share potential_field)/launch/potential_field_task.launch.xml" />
+  <include file="$(find-pkg-share potential_field)/launch/potential_field_joint.launch.xml" />
+
+</launch>

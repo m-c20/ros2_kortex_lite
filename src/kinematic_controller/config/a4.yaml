@@ -1,0 +1,9 @@
+kinematic_controller:
+  ros__parameters:
+    joint_topic_name: /joint_states
+    twist_topic_name: /gen3/feedback/twist
+    pose_topic_name: /gen3/feedback/pose		
+    k_att: 5.0 
+    maximum_joint_velocity: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    default_joint_position: [0.0, 1.54, 0.0, 1.54, 0.0, 1.54, 0.0]
+    done_threshold: 0.05	  
